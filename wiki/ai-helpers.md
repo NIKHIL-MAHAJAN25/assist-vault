@@ -48,7 +48,7 @@ principle, materialized view (the journal), grounded generation (summaries).
 ESP32 cam ──▶ patient phone (companion-app MonitoringService, 1 photo / 5 s, upload only on change)
                     │ POST /api/frames  (device api_key)
                     ▼
-        ┌─────────────────────────── EC2 host 3.107.133.23 ───────────────────────────┐
+        ┌─────────────────────────── EC2 host (public IP)  ───────────────────────────┐
  Caddy ─┼─▶ assist-api (Docker)  ── 202 "queued" back to phone immediately          │
  (HTTPS)│      │  enqueueFrame: INSERT ai_jobs (photo, prompt incl. last 10 journal lines)
         │      │  starts Cloudinary upload in background                               │
@@ -281,7 +281,7 @@ seeded before TZ was set showed breakfast "in the afternoon" — re-seeding fixe
 UI: dashboard Today → "In a few words" tile (Today / This morning / This week, "Write summary", "Written by
 Claude · from N journal lines", "Write again" = `fresh=1`). App family Today → the same as a card.
 
-## 12. Deployment & operations (server 3.107.133.23, Ubuntu 24.04, 8 GB, shared with Forgejo/OneDev)
+## 12. Deployment & operations (server: Ubuntu 24.04, 8 GB, shared with Forgejo/OneDev)
 
 | Thing | Where |
 |---|---|
@@ -296,8 +296,8 @@ Claude · from N journal lines", "Write again" = `fresh=1`). App family Today �
 **Update (from the laptop, PowerShell)** — the maintainer rebuilds the package with
 `git -C D:\backend-server archive --format=tar.gz -o D:\assist-backend.tgz HEAD`, then:
 ```
-scp -i "C:\Users\Nikhil\.ssh\forgejo-demo.pem" D:\assist-backend.tgz ubuntu@3.107.133.23:/tmp/
-ssh -i "C:\Users\Nikhil\.ssh\forgejo-demo.pem" ubuntu@3.107.133.23 "bash ~/assist/backend/deploy/update.sh"
+scp -i "<path to key.pem>" D:\assist-backend.tgz <user>@<server>:/tmp/
+ssh -i "<path to key.pem>" <user>@<server> "bash ~/assist/backend/deploy/update.sh"
 ```
 `update.sh`: untar over the code (keeping both `.env` files) → `docker compose up -d --build` (migrations run on
 container start via `prisma migrate deploy`) → health check → install `pool.js`/`run.sh` into

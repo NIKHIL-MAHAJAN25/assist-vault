@@ -338,7 +338,7 @@ project already has a locked `api-contract.md` and three consumer repos.
   registered on the user's Galaxy S24+.
 - `backend-server`: `GET /api/devices/me`.
 - DB re-seeded. Demo patient id: `863e9223-56d5-4a3d-b9dd-4cc98937b73c`.
-- PC LAN IP is currently `192.168.1.13` (it changes between networks — check `ipconfig`).
+- PC LAN IP is not fixed (it changes between networks — check `ipconfig`).
 
 **Pending features (spec vs. what's built)**
 1. Phase 1 two-step agentic decision layer (`agent_decision` is only faked in seed data).
@@ -492,7 +492,7 @@ vault has AGENTS.md/.codex so Codex would send it to OpenAI if run there; photos
 ## Session 14 — 2026-10-18: backend on EC2, AI helper queue, day journal, summaries
 
 **Built & verified (live)**
-- Backend deployed on the user's EC2 box (3.107.133.23) as Docker compose project `assist` (`assist-db`
+- Backend deployed on the user's EC2 box as Docker compose project `assist` (`assist-db`
   Postgres 17 + `assist-api`) behind the existing Caddy: https://assist.3-107-133-23.sslip.io.
   `deploy/update.sh` = one-command update from the laptop (scp the `git archive` package + ssh).
 - **Helper queue:** `ai_jobs` table claimed with `FOR UPDATE SKIP LOCKED`; 8 helpers on the host (4 Claude
